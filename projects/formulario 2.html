@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico PC - Formulario de Verificación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .diagnostic-form {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .form-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section h2 i {
+            color: #667eea;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .problem-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .problem-item label {
+            display: block;
+            margin-bottom: 10px;
+            color: #555;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .symptoms-list {
+            margin-top: 10px;
+        }
+
+        .symptom-tag {
+            display: inline-block;
+            background: #e8f4fd;
+            color: #1976d2;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .symptom-tag:hover {
+            background: #1976d2;
+            color: white;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .report-section {
+            margin-top: 30px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            display: none;
+        }
+
+        .report-section.visible {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .report-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .report-header h3 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .report-date {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .diagnosis-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .diagnosis-card h4 {
+            color: #333;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .problem-detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .problem-name {
+            font-weight: 600;
+            color: #333;
+            flex: 1;
+        }
+
+        .problem-solution {
+            flex: 2;
+            color: #27ae60;
+            padding-left: 20px;
+        }
+
+        .no-problems {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+            font-size: 1.2em;
+        }
+
+        .icon-check {
+            color: #27ae60;
+            margin-right: 10px;
+        }
+
+        .icon-warning {
+            color: #f39c12;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 Diagnóstico Técnico de PC</h1>
+            <p>Selecciona los problemas que está presentando tu computadora para obtener un diagnóstico y solución</p>
+        </div>
+
+        <div class="diagnostic-form">
+            <form id="diagnosticForm">
+                <!-- Problemas de Hardware -->
+                <div class="form-section">
+                    <h2><i>💻</i> Problemas de Hardware</h2>
+                    <div class="problem-grid">
+                        <div class="problem-item">
+                            <label>Problemas de Encendido:</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="hardware" value="No enciende" id="noEnciende">
+                                <label for="noEnciende">No enciende</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="hardware" value="Se apaga solo" id="apagaSolo">
+                                <label for="apagaSolo">Se apaga solo</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="hardware" value="Reinicios aleatorios" id="reinicios">
+                                <label for="reinicios">Reinicios aleatorios</label>
+                            </div>
+                        </div>
+
+                        <div class="problem-item">
+                            <label>Problemas de Rendimiento:</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="hardware" value="Lenta en general" id="lenta">
+                                <label for="lenta">Lenta en general</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="hardware" value="Se congela frecuentemente" id="congela">
+                                <label for="congela">Se congela frecuentemente</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="hardware" value="Sobrecalentamiento" id="sobrecalentamiento">
+                                <label for="sobrecalentamiento">Sobrecalentamiento</label>
+                            </div>
+                        </div>
+
+                        <div class="problem-item">
+                            <label>Problemas de Periféricos:</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="hardware" value="No detecta USB" id="usb">
+                                <label for="usb">No detecta USB</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="hardware" value="Audio no funciona" id="audio">
+                                <label for="audio">Audio no funciona</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="hardware" value="Pantalla con artefactos" id="pantalla">
+                                <label for="pantalla">Pantalla con artefactos</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problemas de Software -->
+                <div class="form-section">
+                    <h2><i>🖥️</i> Problemas de Software</h2>
+                    <div class="problem-grid">
+                        <div class="problem-item">
+                            <label>Sistema Operativo:</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="software" value="No arranca Windows" id="noArranca">
+                                <label for="noArranca">No arranca Windows</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="software" value="Pantalla azul" id="pantallaAzul">
+                                <label for="pantallaAzul">Pantalla azul (BSOD)</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="software" value="Actualizaciones fallidas" id="actualizaciones">
+                                <label for="actualizaciones">Actualizaciones fallidas</label>
+                            </div>
+                        </div>
+
+                        <div class="problem-item">
+                            <label>Programas y Aplicaciones:</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="software" value="Programas no abren" id="noAbren">
+                                <label for="noAbren">Programas no abren</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="software" value="Cierres inesperados" id="cierres">
+                                <label for="cierres">Cierres inesperados</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="software" value="Virus/Malware" id="virus">
+                                <label for="virus">Virus/Malware</label>
+                            </div>
+                        </div>
+
+                        <div class="problem-item">
+                            <label>Conectividad:</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="software" value="No conecta WiFi" id="wifi">
+                                <label for="wifi">No conecta WiFi</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="software" value="Internet lento" id="internetLento">
+                                <label for="internetLento">Internet lento</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" name="software" value="No reconoce red" id="red">
+                                <label for="red">No reconoce red</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Síntomas adicionales -->
+                <div class="form-section">
+                    <h2><i>🔍</i> Síntomas Adicionales</h2>
+                    <div class="symptoms-list">
+                        <span class="symptom-tag" onclick="addSymptom('Ruidos extraños')">🔊 Ruidos extraños</span>
+                        <span class="symptom-tag" onclick="addSymptom('Olores quemados')">🔥 Olores quemados</span>
+                        <span class="symptom-tag" onclick="addSymptom('Luces parpadeantes')">💡 Luces parpadeantes</span>
+                        <span class="symptom-tag" onclick="addSymptom('Ventilador ruidoso')">🌀 Ventilador ruidoso</span>
+                        <span class="symptom-tag" onclick="addSymptom('Pantalla parpadea')">📺 Pantalla parpadea</span>
+                        <span class="symptom-tag" onclick="addSymptom('Teclado no responde')">⌨️ Teclado no responde</span>
+                    </div>
+                    <textarea id="additionalSymptoms" placeholder="Describe otros síntomas que hayas notado..." style="margin-top: 15px;"></textarea>
+                </div>
+
+                <!-- Urgencia del problema -->
+                <div class="form-section">
+                    <h2><i>⚡</i> Nivel de Urgencia</h2>
+                    <select id="urgency">
+                        <option value="baja">🔵 Baja - Puede esperar</option>
+                        <option value="media" selected>🟡 Media - Molesto pero funciona</option>
+                        <option value="alta">🔴 Alta - No puedo trabajar</option>
+                        <option value="critica">⚫ Crítica - PC no funciona</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-primary" onclick="generateReport()">Generar Diagnóstico</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">Limpiar Formulario</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Sección del reporte -->
+        <div class="report-section" id="reportSection">
+            <div class="report-header">
+                <h3>📋 Reporte de Diagnóstico</h3>
+                <div class="report-date" id="reportDate"></div>
+            </div>
+            <div id="reportContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de soluciones
+        const solutions = {
+            // Hardware
+            'No enciende': 'Verificar cable de poder, fuente de poder, y botón de encendido. Probar con otra fuente si es posible.',
+            'Se apaga solo': 'Revisar temperatura del procesador, limpiar ventiladores y verificar fuente de poder.',
+            'Reinicios aleatorios': 'Posible sobrecalentamiento o problema de memoria RAM. Ejecutar diagnóstico de memoria.',
+            'Lenta en general': 'Aumentar memoria RAM, cambiar a SSD, limpiar archivos temporales y desfragmentar disco.',
+            'Se congela frecuentemente': 'Actualizar drivers, verificar temperatura, revisar memoria RAM y disco duro.',
+            'Sobrecalentamiento': 'Limpiar ventiladores y disipadores, cambiar pasta térmica, mejorar ventilación del gabinete.',
+            'No detecta USB': 'Actualizar drivers USB, probar en otro puerto, verificar en administrador de dispositivos.',
+            'Audio no funciona': 'Actualizar drivers de audio, verificar dispositivos de reproducción, probar con audífonos.',
+            'Pantalla con artefactos': 'Posible falla de tarjeta gráfica. Actualizar drivers, verificar temperatura GPU.',
+
+            // Software
+            'No arranca Windows': 'Intentar modo seguro, reparar inicio con USB de Windows, restaurar sistema.',
+            'Pantalla azul': 'Anotar código de error, actualizar drivers, verificar memoria RAM y disco duro.',
+            'Actualizaciones fallidas': 'Liberar espacio en disco, ejecutar solucionador de problemas de Windows Update.',
+            'Programas no abren': 'Reinstalar programas, verificar permisos, ejecutar como administrador.',
+            'Cierres inesperados': 'Actualizar programas, verificar memoria RAM, buscar actualizaciones de Windows.',
+            'Virus/Malware': 'Ejecutar antivirus actualizado, usar Malwarebytes, formatear si es necesario.',
+            'No conecta WiFi': 'Actualizar drivers de red, olvidar y reconectar red, reiniciar router.',
+            'Internet lento': 'Cerrar programas en segundo plano, verificar virus, contactar proveedor de internet.',
+            'No reconoce red': 'Reiniciar adaptador de red, actualizar drivers, restablecer configuración de red.'
+        };
+
+        function addSymptom(symptom) {
+            const textarea = document.getElementById('additionalSymptoms');
+            textarea.value += (textarea.value ? '\n' : '') + '- ' + symptom;
+        }
+
+        function generateReport() {
+            const selectedProblems = [];
+            
+            // Obtener problemas de hardware seleccionados
+            const hardwareCheckboxes = document.querySelectorAll('input[name="hardware"]:checked');
+            hardwareCheckboxes.forEach(checkbox => {
+                selectedProblems.push(checkbox.value);
+            });
+
+            // Obtener problemas de software seleccionados
+            const softwareCheckboxes = document.querySelectorAll('input[name="software"]:checked');
+            softwareCheckboxes.forEach(checkbox => {
+                selectedProblems.push(checkbox.value);
+            });
+
+            // Obtener síntomas adicionales
+            const additionalSymptoms = document.getElementById('additionalSymptoms').value;
+            const urgency = document.getElementById('urgency');
+            const urgencyText = urgency.options[urgency.selectedIndex].text;
+
+            // Generar fecha del reporte
+            const date = new Date();
+            const dateString = date.toLocaleDateString('es-ES', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            document.getElementById('reportDate').textContent = `Generado el: ${dateString}`;
+
+            // Generar contenido del reporte
+            let reportHTML = '';
+
+            if (selectedProblems.length === 0 && !additionalSymptoms) {
+                reportHTML = `
+                    <div class="no-problems">
+                        <i class="icon-check">✅</i>
+                        <h4>¡No se detectaron problemas!</h4>
+                        <p>La computadora parece estar funcionando correctamente.</p>
+                        <p>Si aún experimentas problemas, describe los síntomas en detalle.</p>
+                    </div>
+                `;
+            } else {
+                // Nivel de urgencia
+                reportHTML += `
+                    <div class="diagnosis-card">
+                        <h4><i>⚡</i> Nivel de Urgencia</h4>
+                        <div class="problem-detail">
+                            <span class="problem-name">Urgencia reportada:</span>
+                            <span class="problem-solution">${urgencyText}</span>
+                        </div>
+                    </div>
+                `;
+
+                // Problemas detectados
+                if (selectedProblems.length > 0) {
+                    reportHTML += `
+                        <div class="diagnosis-card">
+                            <h4><i>🔧</i> Problemas Detectados y Soluciones</h4>
+                    `;
+
+                    selectedProblems.forEach(problem => {
+                        const solution = solutions[problem] || 'Realizar diagnóstico más específico. Contactar a soporte técnico.';
+                        reportHTML += `
+                            <div class="problem-detail">
+                                <span class="problem-name">⚠️ ${problem}:</span>
+                                <span class="problem-solution">💡 ${solution}</span>
+                            </div>
+                        `;
+                    });
+
+                    reportHTML += `</div>`;
+                }
+
+                // Síntomas adicionales
+                if (additionalSymptoms) {
+                    reportHTML += `
+                        <div class="diagnosis-card">
+                            <h4><i>📝</i> Síntomas Adicionales</h4>
+                            <div class="problem-detail">
+                                <span class="problem-name">Observaciones:</span>
+                                <span class="problem-solution">${additionalSymptoms.replace(/\n/g, '<br>')}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Recomendaciones generales
+                reportHTML += `
+                    <div class="diagnosis-card">
+                        <h4><i>💡</i> Recomendaciones Generales</h4>
+                        <div class="problem-detail">
+                            <span class="problem-name">Mantenimiento preventivo:</span>
+                            <span class="problem-solution">Realizar limpieza física cada 3 meses, mantener el sistema actualizado, usar antivirus.</span>
+                        </div>
+                        <div class="problem-detail">
+                            <span class="problem-name">Backup:</span>
+                            <span class="problem-solution">Realizar copias de seguridad de archivos importantes regularmente.</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('reportContent').innerHTML = reportHTML;
+            document.getElementById('reportSection').classList.add('visible');
+            
+            // Scroll suave hacia el reporte
+            document.getElementById('reportSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            // Deseleccionar todos los checkboxes
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+            // Limpiar textarea
+            document.getElementById('additionalSymptoms').value = '';
+
+            // Resetear select a valor por defecto
+            document.getElementById('urgency').value = 'media';
+
+            // Ocultar reporte
+            document.getElementById('reportSection').classList.remove('visible');
+        }
+    </script>
+</body>
+</html>

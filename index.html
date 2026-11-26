@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>Saif — Portafolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<header class="topbar" id="topbar">
+  <a class="brand" href="#"><span class="brand-mark">S</span><span>SAIF<span class="brand-muted">.PORTFOLIO</span></span></a>
+  <nav><a href="#work">Proyectos</a><a href="#about">Perfil</a><a href="#cv">Currículum</a></nav>
+  <div class="top-actions"><button class="icon-btn" id="themeToggle" title="Cambiar tema">◐</button><button class="button button-ghost" id="focusToggle">◎ Enfoque</button></div>
+</header>
+
+<main class="shell">
+<section class="hero" id="about">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> PORTAFOLIO PERSONAL · 2026</div>
+    <h1>Ideas que se<br><em>convierten</em> en soluciones.</h1>
+    <p class="hero-lead">Soy <strong>Saif Quispe Yucra</strong>, Técnico Medio en Sistemas. Exploro la tecnología desde el soporte técnico, la programación y la creatividad digital.</p>
+    <div class="hero-actions"><a class="button button-primary" href="#work">Explorar trabajos <span>↗</span></a><button class="button button-ghost" id="heroCV">Ver mi CV <span>↓</span></button></div>
+    <div class="hero-meta"><span><b>02</b> proyectos incluidos</span><span class="meta-line"></span><span>El Alto · La Paz, Bolivia</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="art-core"><span class="core-kicker">CREATIVE<br>TECH</span><strong>SQ</strong><span class="core-caption">SYSTEMS<br>& DESIGN</span></div>
+    <div class="float-card fc-top"><span class="mini-dot"></span> Disponible para crear</div>
+    <div class="float-card fc-bottom"><span class="fc-icon">⌘</span><span><b>Build · Test · Improve</b><small>Un proceso, infinitas ideas</small></span></div>
+    <span class="art-index">01 / 03</span>
+  </div>
+</section>
+
+<section class="section work-section" id="work">
+  <div class="section-heading"><div><div class="eyebrow">SELECCIÓN DE TRABAJOS</div><h2>Proyectos <em>destacados.</em></h2></div><span class="section-count" id="projectCount">02 ARCHIVOS</span></div>
+  <div class="toolbar"><label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar proyectos..."></label><div class="filter-group"><button class="filter active" data-filter="all">Todos</button><button class="filter" data-filter="html">HTML</button><button class="filter" data-filter="document">Documentos</button></div><label class="button button-ghost upload-label">＋ Añadir HTML<input id="filePicker" type="file" accept=".html,.htm,text/html" multiple hidden></label></div>
+  <div class="project-grid" id="projectGrid"></div>
+</section>
+
+<section class="section profile-strip">
+  <div class="strip-symbol">✳</div><div><div class="eyebrow">MI ENFOQUE</div><h2>Curiosidad técnica.<br><em>Impacto práctico.</em></h2></div>
+  <p>Combino conocimientos de sistemas, mantenimiento y soporte con una mirada creativa para resolver problemas y construir experiencias digitales útiles.</p>
+</section>
+
+<section class="section cv-section" id="cv">
+ <div class="cv-card"><div class="cv-left"><div class="eyebrow">TRAYECTORIA Y HABILIDADES</div><h2>Conoce mi<br><em>recorrido.</em></h2><p>Formación, experiencia y habilidades en un solo documento.</p><div class="cv-actions"><button class="button button-primary" id="openCV">Abrir CV <span>↗</span></button><a class="button button-ghost" href="documents/CV%20SAIF.docx" download>Descargar DOCX ↓</a></div></div><div class="cv-preview"><div class="paper-top"><span>CURRICULUM VITAE</span><span>2026</span></div><div class="paper-name">SAIF QUISPE YUCRA</div><div class="paper-sub">SISTEMAS · SOPORTE TÉCNICO · CREATIVIDAD</div><div class="paper-rule"></div><div class="paper-lines"><i></i><i></i><i></i><i></i></div><div class="paper-label">EXPERIENCIA & EDUCACIÓN</div><div class="paper-lines short"><i></i><i></i><i></i></div><div class="paper-stamp">CV / SQ</div></div></div>
+</section>
+
+<footer class="footer"><span>© 2026 SAIF QUISPE YUCRA</span><span>Diseñado para evolucionar contigo <b>✳</b></span><button id="labTrigger" class="lab-trigger" title="Acceso reservado">•••</button></footer>
+</main>
+
+<div class="viewer" id="viewer" aria-hidden="true"><div class="viewer-bar"><div><span class="viewer-kicker">VISOR DE PROYECTO</span><strong id="viewerTitle">Proyecto</strong></div><div class="viewer-actions"><button class="button button-ghost" id="viewerFullscreen">⛶ Pantalla completa</button><button class="icon-btn close-viewer" id="closeViewer" aria-label="Cerrar">×</button></div></div><iframe id="projectFrame" title="Vista del proyecto" sandbox="allow-scripts allow-forms allow-modals allow-downloads allow-popups"></iframe></div>
+
+<aside class="lab" id="lab" aria-hidden="true"><div class="lab-head"><div><div class="eyebrow">ÁREA RESERVADA</div><h2>Laboratorio <em>de funciones.</em></h2></div><button class="icon-btn" id="closeLab">×</button></div>
+ <p class="lab-note">Personaliza herramientas y acciones sin alterar la vista pública.</p>
+ <div class="lab-tabs"><button class="lab-tab active" data-tab="appearance">Apariencia</button><button class="lab-tab" data-tab="actions">Botones</button><button class="lab-tab" data-tab="data">Datos</button></div>
+ <div class="lab-pane active" id="pane-appearance">
+  <label class="control-label">Paleta visual</label><div class="swatches"><button class="swatch selected" data-accent="#a78bfa" style="--swatch:#a78bfa" title="Violeta"></button><button class="swatch" data-accent="#55c6b2" style="--swatch:#55c6b2" title="Menta"></button><button class="swatch" data-accent="#f2a66d" style="--swatch:#f2a66d" title="Ámbar"></button><button class="swatch" data-accent="#ed7c9b" style="--swatch:#ed7c9b" title="Rosa"></button><button class="swatch" data-accent="#75a9f8" style="--swatch:#75a9f8" title="Azul"></button></div>
+  <label class="control-label" for="fontSelect">Tipografía</label><select id="fontSelect"><option value="DM Sans">DM Sans</option><option value="Space Grotesk">Space Grotesk</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option></select>
+  <label class="control-label" for="cardStyle">Estilo de tarjetas</label><select id="cardStyle"><option value="soft">Suave</option><option value="sharp">Geométrico</option><option value="glass">Cristal</option></select>
+  <label class="control-label" for="spacing">Espaciado</label><input id="spacing" type="range" min="20" max="40" value="28"><div class="range-label"><span>Compacto</span><span>Amplio</span></div>
+ </div>
+ <div class="lab-pane" id="pane-actions"><label class="control-label">Crear botón personalizado</label><input id="actionName" placeholder="Nombre del botón"><select id="actionType"><option value="add">Agregar HTML</option><option value="reset">Restaurar nombres</option><option value="focus">Modo enfoque</option><option value="cv">Abrir CV</option><option value="export">Exportar configuración</option><option value="custom">Acción informativa</option></select><button class="button button-primary full" id="createAction">＋ Crear botón</button><div class="custom-actions" id="customActions"></div><p class="hint">Las acciones disponibles ejecutan funciones locales seguras. Las etiquetas personalizadas pueden mostrar un mensaje propio.</p></div>
+ <div class="lab-pane" id="pane-data"><button class="button button-ghost full" id="exportConfig">↓ Exportar configuración JSON</button><label class="button button-ghost full import-config">↑ Importar configuración JSON<input id="importConfig" type="file" accept=".json,application/json" hidden></label><button class="button button-ghost full" id="resetAll">Restaurar ajustes iniciales</button><p class="hint">Los nombres, preferencias y botones se guardan automáticamente en este navegador. Los archivos importados se conservan en esta sesión/navegador mediante IndexedDB.</p></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
